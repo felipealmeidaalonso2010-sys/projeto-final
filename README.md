@@ -255,7 +255,7 @@ git init
 git add .
 git commit -m "feat: cria projeto inicial Rota Local"
 git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/rota-local.git
+git remote add origin https://github.com/felipealmeidaalonso2010-sys/projeto-final.git
 git push -u origin main
 ```
 
@@ -265,12 +265,12 @@ Antes do primeiro `git add`, confirme que `.env` não está sendo versionado:
 git status --short
 ```
 
-Crie o repositório vazio no GitHub e substitua `SEU_USUARIO` pelo usuário/organização correto. Depois, cada integrante pode clonar o repositório, criar uma branch, fazer commits e abrir Pull Requests.
+O repositório do projeto está em `felipealmeidaalonso2010-sys/projeto-final`. Cada integrante pode clonar o repositório, criar uma branch, fazer commits e abrir Pull Requests.
 
 Exemplo para outro integrante:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/rota-local.git
+git clone https://github.com/felipealmeidaalonso2010-sys/projeto-final.git
 cd rota-local
 git checkout -b feat/minha-tarefa
 ```
