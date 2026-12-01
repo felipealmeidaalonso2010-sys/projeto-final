@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Local | Descubra sua região</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header><a class="logo" href="/">↗ Rota Local</a><nav><a href="#explorar">Explorar</a><a href="/apidocs" target="_blank">Documentação API</a><span id="greeting"></span><button id="logout" hidden>Sair</button></nav></header>
+  <main>
+    <section class="hero"><p>EXPLORE PERTO DE VOCÊ</p><h1>O próximo lugar especial está no mapa.</h1><span>Descubra, cadastre e avalie pontos turísticos da sua região.</span></section>
+    <section id="explorar" class="wrap">
+      <h2>Encontre seu próximo destino</h2>
+      <div class="filters">
+        <label>Estado<select id="filter-uf"><option value="">Todos</option></select></label>
+        <label>Cidade<select id="filter-city" disabled><option value="">Todas</option></select></label>
+        <label>Buscar<input id="search" placeholder="Parque, museu, praça..."></label>
+        <button id="search-btn">Buscar</button>
+      </div>
+      <div class="columns">
+        <section class="panel"><h3>Mapa interativo</h3><div id="map"></div><p class="muted">Mapa © OpenStreetMap contributors. Clique no mapa para preencher as coordenadas do cadastro.</p></section>
+        <section><h3>Lugares compartilhados <small id="count"></small></h3><div id="points">Carregando...</div></section>
+      </div>
+    </section>
+    <section class="community">
+      <div><p>FAÇA PARTE DA COMUNIDADE</p><h2>Conhece um lugar que merece estar aqui?</h2><span>Entre na sua conta e compartilhe esse destino com outras pessoas.</span></div>
+      <div class="panel">
+        <div id="auth-area">
+          <div class="tabs"><button id="login-tab" class="active" type="button">Entrar</button><button id="register-tab" type="button">Criar conta</button></div>
+          <form id="auth-form">
+            <label id="name-wrap" hidden>Nome<input id="name" maxlength="120"></label>
+            <label>E-mail<input id="email" type="email" required></label>
+            <label>Senha<input id="password" type="password" minlength="8" required></label>
+            <button type="submit" class="primary" id="auth-submit">Entrar</button><p id="auth-message" class="message"></p>
+          </form>
+        </div>
+        <div id="point-area" hidden>
+          <h3>Cadastrar ponto turístico</h3>
+          <form id="point-form">
+            <label>Nome<input id="point-name" required maxlength="160"></label>
+            <label>Descrição<textarea id="description" required rows="3"></textarea></label>
+            <div class="two">
+              <label>Estado<select id="point-uf" required><option value="">Selecione</option></select></label>
+              <label>Cidade<select id="point-city" required disabled><option value="">Selecione a UF</option></select></label>
+            </div>
+            <label>Endereço<input id="address" maxlength="255"></label>
+            <label>Categoria<select id="categories" multiple required></select></label>
+            <div class="two">
+              <label>Latitude<input id="lat" type="number" step="any" required></label>
+              <label>Longitude<input id="lng" type="number" step="any" required></label>
+            </div>
+            <label>Foto (opcional, máximo 5 MB)<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <button type="submit" class="primary" id="point-submit">Publicar ponto</button><p id="point-message" class="message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="detail-wrap" class="wrap panel" hidden><button id="close-detail" class="close" type="button">Fechar ×</button><div id="detail"></div></section>
+  </main>
+  <footer>Rota Local · Feito para valorizar os lugares e histórias de cada região.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
